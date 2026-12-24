@@ -1,0 +1,183 @@
+[
+  {
+    "name": "Web bug lab",
+    "summary": "Six small features, each written twice: once with a classic security hole, once without.",
+    "body": "![The SQL injection page. The broken search has just handed over the API keys of two users.](/shots/projects/bug-lab.webp#1280x830 \"One quote and a UNION, and the shop search hands over two API keys.\")\n\nBreak the first version, throw the same attack at the second, then read both functions side by side to see which line made the difference. It covers SQL injection, stored cross-site scripting, broken access control, path traversal, request forgery and mass assignment.\n\n- The tests fire every attack at both versions. It has to work on the broken one and fail on the fixed one.\n- The whole lab also runs inside a browser tab. Python compiled to WebAssembly answers the requests, so there is no server to hurt.\n",
+    "stack": [
+      "Python",
+      "Flask",
+      "Pyodide",
+      "pytest"
+    ],
+    "url": "",
+    "status": "published",
+    "sort": 1
+  },
+  {
+    "name": "Forensics workspace",
+    "summary": "Takes a capture, a log or a disk image, keeps a verified copy, and writes down who touched it and when.",
+    "body": "![A case called Workstation 23, with twelve finished analysis jobs.](/shots/projects/forensics.webp#1360x606 \"An invented case. The first steps ran in one click.\")\n\nEvidence is only worth something if you can show that nobody changed it:\n\n- Every file is hashed with MD5 and SHA-256, copied, and hashed again. If the two don't match, the copy is thrown away.\n- Each custody entry contains the hash of the entry before it, so a changed line breaks the chain.\n- 16 modules do the first steps on the copy: timelines, YARA rules, network captures, Windows event logs, browser history, file carving and more.\n\nIt works offline and sends nothing anywhere.\n",
+    "stack": [
+      "Python",
+      "FastAPI",
+      "SQLAlchemy",
+      "YARA",
+      "tshark"
+    ],
+    "url": "",
+    "status": "published",
+    "sort": 2
+  },
+  {
+    "name": "Report desk",
+    "summary": "A private place to write bug reports, send them, and follow them until somebody fixes the bug.",
+    "body": "![A finished report with a green stamp that says accepted.](/shots/projects/report-desk.webp#1200x748 \"A sample report. Once it is sent, the text can't change any more.\")\n\nIt won't let a report go out half done: without a summary, steps and impact, it stays a draft. Once a report is sent, its text is locked, so my copy always matches what the company read.\n\nA tool that stores unfixed bugs should have none of its own, and the tests try to break each of these rules:\n\n- A report is looked up by number and owner together. Somebody else's report answers `404`, exactly like one that never existed.\n- Owner and status can't be set through a form.\n- Text is shown as plain text, under a policy that blocks inline scripts.\n",
+    "stack": [
+      "Python",
+      "Django"
+    ],
+    "url": "",
+    "status": "published",
+    "sort": 3
+  },
+  {
+    "name": "3D maze",
+    "summary": "A 3D maze drawn without a 3D library, one column of pixels at a time, the way Wolfenstein 3D did it in 1992.",
+    "body": "![A corridor of dark stone and lit panels, seen from the inside of the maze.](/shots/projects/maze.webp#720x405 \"Every strip of wall is one ray.\")\n\nEvery column of the window sends out a ray, 1920 of them across a 60 degree view. A ray jumps from one grid line to the next until it meets a wall. A near wall becomes a tall strip and a far wall a short one. [Watch a walk through the maze](/shots/projects/maze-walk.webp).\n\n- Maps are plain text files, and a map whose walls don't close is refused.\n- The same C code runs in a browser, compiled to WebAssembly.\n\nMade with one other person.\n",
+    "stack": [
+      "C",
+      "X11",
+      "WebAssembly"
+    ],
+    "url": "",
+    "status": "published",
+    "sort": 4
+  },
+  {
+    "name": "Raycasting, explained",
+    "summary": "An interactive guide to the maths behind that maze: how a flat map turns into rooms you can walk through.",
+    "body": "![The playground. On the left a map from above with one red ray, on the right the room it draws.](/shots/projects/raycasting.webp#1096x648 \"Pick a ray and follow it across the grid, with every variable next to it.\")\n\nDrawing one column takes a handful of variables that are hard to picture. Here you can watch each of them change.\n\n- Sixteen short lessons, from reading the map file to drawing floors and sprites.\n- A playground, where you walk around and take one ray apart step by step.\n- A map checker that shows what a parser should complain about.\n",
+    "stack": [
+      "TypeScript",
+      "React",
+      "Vite"
+    ],
+    "url": "",
+    "status": "published",
+    "sort": 5
+  },
+  {
+    "name": "Unix shell",
+    "summary": "Reads a line, works out what you meant and starts the programs, the way bash does.",
+    "body": "![A session in the shell. It counts lines through two pipes, fills in a variable, reads a heredoc and reports a command it can't find.](/shots/projects/shell.webp#1640x948 \"Pipes, quotes, variables, a heredoc and an honest exit code.\")\n\n| Step | What happens |\n| --- | --- |\n| Lexer | The line is cut into words and symbols |\n| Parser | An open quote or a lonely pipe is caught here, and the rest becomes a tree |\n| Heredoc | Text for `<<` is read before anything runs |\n| Expand | Variables get their values and the quotes come off |\n| Execute | The tree is walked, pipes are connected and programs start |\n\nThe quoting rules in the fourth step are the ones a [command injection](/bounty/command-injection-export) plays with. Made with one other person.\n",
+    "stack": [
+      "C",
+      "readline"
+    ],
+    "url": "",
+    "status": "published",
+    "sort": 6
+  },
+  {
+    "name": "IRC server",
+    "summary": "A chat server that looks after many people from a single thread, and never blocks.",
+    "body": "```text title=\"From a real session, shortened\"\nbob      JOI\nbob      N #lab\nserver   :bob!bob@127.0.0.1 JOIN #lab\nserver   :ircserv 353 bob = #lab :@sana bob\nbob      KICK #lab sana\nserver   :ircserv 482 bob #lab :You're not channel operator\n```\n\nTCP gives you a stream of bytes, not messages. Bob's command arrived in two halves, so every client has a buffer of its own, and a command runs only once the full line is there.\n\n- No socket ever blocks, and one `poll()` call drives everything: accept, read and write.\n- Channels have operators, topics, invites, keys and a member limit.\n- Join it with irssi, or type the protocol by hand with `nc`.\n\nMade with two other people.\n",
+    "stack": [
+      "C++98",
+      "TCP sockets",
+      "IRC"
+    ],
+    "url": "",
+    "status": "published",
+    "sort": 7
+  },
+  {
+    "name": "Web server in assembly",
+    "summary": "244 lines of x86-64 assembly that send a page to your browser and need nothing but the Linux kernel.",
+    "body": "![A browser showing the page that the assembly web server sends.](/shots/projects/assembly.webp#1520x388 \"No library in between, only system calls.\")\n\nThere is no C library and no framework. The program opens a socket, waits, reads the request and sends the page, one system call after the other.\n\nIt is the last of three steps I took to learn assembly. The first adds two numbers with a few `mov`, the second counts to nine and spots the even ones.\n",
+    "stack": [
+      "x86-64 assembly",
+      "NASM",
+      "Linux"
+    ],
+    "url": "",
+    "status": "published",
+    "sort": 8
+  },
+  {
+    "name": "Sorting with two stacks",
+    "summary": "Puts numbers in order with two stacks and eleven allowed moves, in as few of them as it can.",
+    "body": "![Coloured bars in two piles. The right one has the shape of an hourglass, and a small sorted pile grows on the left.](/shots/projects/sorting.webp#800x450 \"Halfway back: the biggest number is always near one of the ends.\")\n\nA window slides over the numbers, smallest first, and pushes them to the second stack, where they end up in the shape of an hourglass. From then on the biggest one is always close to an end, so the way back is short. [Watch it sort](/shots/projects/sorting-play.webp).\n\n| Numbers | Moves on average |\n| --- | ---: |\n| 100 | 565 |\n| 500 | about 5,090 |\n\nThe lists are random, and a second program plays every answer back to check that it is really sorted.\n",
+    "stack": [
+      "C",
+      "WebAssembly"
+    ],
+    "url": "",
+    "status": "published",
+    "sort": 9
+  },
+  {
+    "name": "Dining philosophers",
+    "summary": "Five threads, five forks, and nobody may starve: the classic deadlock puzzle, solved in C.",
+    "body": "![Five rows of coloured blocks over time. Each philosopher eats, sleeps and thinks, and two neighbours never eat at once.](/shots/projects/philosophers.webp#1803x483 \"A real run. Two neighbours never eat at the same time.\")\n\nEvery philosopher is a thread and every fork is a mutex. If everybody picked up the left fork first, everybody would wait forever for the right one.\n\n- Every second philosopher starts with the other hand, so the circle never closes.\n- Each one thinks for a moment after a nap, which leaves the forks to the neighbours.\n- An extra thread watches for anybody who has waited too long.\n\nThis is the same kind of gap I look for in web apps: [one gift card, spent six times](/bounty/race-gift-card).\n",
+    "stack": [
+      "C",
+      "POSIX threads"
+    ],
+    "url": "",
+    "status": "published",
+    "sort": 10
+  },
+  {
+    "name": "Messages over signals",
+    "summary": "Two programs that talk to each other with nothing but Unix signals. No sockets, no pipes, no files.",
+    "body": "![The word Hi as a line that jumps between two levels, sixteen steps, one for each bit.](/shots/projects/signals.webp#1803x361 \"The word Hi, as sixteen signals.\")\n\nThe client cuts every letter into eight bits and sends each one as a signal: `SIGUSR1` is a 0, `SIGUSR2` is a 1.\n\nSignals don't queue. If two of the same kind arrive before the first one is handled, the second one disappears. So the client sends one bit, waits for the server to answer with a signal of its own, and only then sends the next.\n",
+    "stack": [
+      "C",
+      "Unix signals"
+    ],
+    "url": "",
+    "status": "published",
+    "sort": 11
+  },
+  {
+    "name": "Web stack in containers",
+    "summary": "WordPress, its database and six services around it, each in a container of its own.",
+    "body": "Every service is built from its own Dockerfile and started by one Compose file.\n\n- NGINX answers on port 443 with TLS 1.2 or 1.3 and passes visitors on to PHP.\n- MariaDB and Redis publish no port at all, so only the other containers can reach them.\n- Passwords come from Docker secrets, not from the Compose file.\n- Next to them run an FTP server, Adminer, a static site and Portainer.\n",
+    "stack": [
+      "Docker Compose",
+      "NGINX",
+      "MariaDB",
+      "Redis",
+      "WordPress"
+    ],
+    "url": "",
+    "status": "published",
+    "sort": 12
+  },
+  {
+    "name": "Site crawler",
+    "summary": "Give it an address, and it walks through the site and writes down the links, email addresses and phone numbers it finds.",
+    "body": "- It loads a few pages at a time and waits in between, to stay polite.\n- A checkpoint file remembers which pages are done, so a stopped crawl can continue.\n- A page that only answers a real browser is opened in Chromium.\n- The result is JSON or CSV.\n\nA small Chrome extension does the same for the one page you are looking at.\n",
+    "stack": [
+      "Python",
+      "httpx",
+      "Playwright"
+    ],
+    "url": "",
+    "status": "published",
+    "sort": 13
+  },
+  {
+    "name": "C from the ground up",
+    "summary": "The small programs I learned C and C++ with, from string functions to an interpreter.",
+    "body": "- A library of 43 functions, from copying memory to walking through a linked list.\n- `printf`, rebuilt with nothing but `write`.\n- A function that hands you a file one line at a time, whatever the size of its buffer.\n- An interpreter for a tiny language in which everything happens on one stack.\n- 38 small C++98 programs, from a phone book to a merge-insertion sort that is timed on two containers.\n",
+    "stack": [
+      "C",
+      "C++98"
+    ],
+    "url": "",
+    "status": "published",
+    "sort": 15
+  }
+]

@@ -1,0 +1,26 @@
+# dependencies and build output
+/node_modules
+/.next/
+/out/
+*.tsbuildinfo
+next-env.d.ts
+
+# local database, uploads and anything secret
+/.data/
+.env*
+!.env.example
+.opsec-terms
+*.pem
+
+# left behind when a lab is run in place
+/labs/**/node_modules/
+/labs/**/.next/
+/labs/**/package.json
+/labs/**/package-lock.json
+/labs/**/next-env.d.ts
+
+# tooling
+.vercel
+.browser-live/
+.DS_Store
+npm-debug.log*

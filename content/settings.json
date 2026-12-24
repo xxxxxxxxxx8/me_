@@ -1,0 +1,234 @@
+{
+  "handle": "0xC1ph3rX",
+  "lead": "Bug bounty hunter. I look for the request your app should have refused.",
+  "sub": "Access control, business logic and broken trust between systems. Every write-up here has a lab, a proof and a control.",
+  "about": "I hunt bugs in web applications, play CTFs with [M4SEC](/ctf), and write programs to see how things work underneath: a shell, a chat server, [a web server in assembly](/projects).\n\nMost of what I look for isn't a clever payload. It's a rule the app believes in and never checks: a coupon that works once more, a login check that can be told it already ran, two parsers that read one file in two ways.\n\nYou will find a handle here and no name. That is on purpose. If you run a program I report to, you get a clear report, a fix that fits, and silence until you say otherwise.",
+  "method": [
+    {
+      "title": "Find the rule",
+      "text": "Every app makes a promise: one coupon per order, only staff see this page. I write the promise down before I touch anything.",
+      "example": "one use per coupon"
+    },
+    {
+      "title": "Break it once",
+      "text": "The smallest request that crosses the line, on accounts I own. If one is enough, I stop at one.",
+      "example": "NEWS30  NIGHT20  NEWS30  200 OK"
+    },
+    {
+      "title": "Prove myself wrong",
+      "text": "The same request where it should fail. If the control passes too, I was looking at noise.",
+      "example": "NIGHT20  NIGHT20  409 Conflict"
+    },
+    {
+      "title": "Write it to be fixed",
+      "text": "Steps that work on the first try, what an attacker really gains, and a fix that closes the cause.",
+      "example": "promotions.some(p => p.code === code)"
+    }
+  ],
+  "focus": [
+    {
+      "title": "Code execution",
+      "text": "Features that hand a visitor's text to a shell or a template engine.",
+      "tag": "rce"
+    },
+    {
+      "title": "Business logic",
+      "text": "Coupons, credits, limits and any step that can run twice or out of order.",
+      "tag": "business-logic"
+    },
+    {
+      "title": "Skipped login checks",
+      "text": "Gates that trust a header, a route or an earlier step to have done the work.",
+      "tag": "auth-bypass"
+    },
+    {
+      "title": "Fields nobody meant to accept",
+      "text": "A role, a price or an owner that the form never shows and the server still saves.",
+      "tag": "access-control"
+    },
+    {
+      "title": "Queries built from text",
+      "text": "Sort orders and column names, the parts of a query that can't be bound.",
+      "tag": "sqli"
+    },
+    {
+      "title": "Requests from inside",
+      "text": "Servers that can be talked into fetching an address the visitor picked.",
+      "tag": "ssrf"
+    },
+    {
+      "title": "Parsers that disagree",
+      "text": "One part checks, another part acts, and they read the same bytes differently.",
+      "tag": "parsers"
+    },
+    {
+      "title": "Browser trust",
+      "text": "CORS, cookies and what one site is allowed to read from another.",
+      "tag": "cors"
+    }
+  ],
+  "team": {
+    "name": "M4SEC",
+    "text": "I play with M4SEC, first in Morocco and 153rd in the world in 2025.",
+    "url": "https://ctftime.org/team/368396",
+    "results": [
+      {
+        "event": "RSTCON 2025",
+        "place": "4",
+        "teams": "446"
+      },
+      {
+        "event": "FortID CTF 2025",
+        "place": "6",
+        "teams": "553"
+      },
+      {
+        "event": "World Wide CTF 2025",
+        "place": "17",
+        "teams": "848"
+      },
+      {
+        "event": "BDSec CTF 2025",
+        "place": "17",
+        "teams": "641"
+      },
+      {
+        "event": "GPN CTF 2025",
+        "place": "18",
+        "teams": "633"
+      },
+      {
+        "event": "SunshineCTF 2025",
+        "place": "25",
+        "teams": "1,376"
+      },
+      {
+        "event": "QnQSec CTF 2025",
+        "place": "27",
+        "teams": "738"
+      },
+      {
+        "event": "CrewCTF 2025",
+        "place": "29",
+        "teams": "667"
+      },
+      {
+        "event": "DownUnderCTF 2025",
+        "place": "30",
+        "teams": "1,664"
+      },
+      {
+        "event": "LA CTF 2026",
+        "place": "31",
+        "teams": "955"
+      },
+      {
+        "event": "0CTF 2025",
+        "place": "31",
+        "teams": "453"
+      },
+      {
+        "event": "UIUCTF 2025",
+        "place": "36",
+        "teams": "641"
+      },
+      {
+        "event": "L3akCTF 2025",
+        "place": "46",
+        "teams": "1,587"
+      },
+      {
+        "event": "ImaginaryCTF 2025",
+        "place": "70",
+        "teams": "1,414"
+      }
+    ]
+  },
+  "links": [
+    {
+      "label": "Intigriti",
+      "url": "https://app.intigriti.com/profile/0xc1ph3rx"
+    }
+  ],
+  "arsenal": [
+    {
+      "group": "webapp",
+      "items": [
+        "Burp Suite",
+        "nuclei",
+        "ffuf",
+        "feroxbuster",
+        "gobuster",
+        "sqlmap",
+        "dalfox",
+        "interactsh",
+        "wpscan",
+        "testssl.sh"
+      ]
+    },
+    {
+      "group": "recon",
+      "items": [
+        "subfinder",
+        "httpx",
+        "katana",
+        "dnsx",
+        "naabu",
+        "gau",
+        "nmap"
+      ]
+    },
+    {
+      "group": "mobile",
+      "items": [
+        "frida",
+        "objection",
+        "jadx",
+        "apktool"
+      ]
+    },
+    {
+      "group": "reversing",
+      "items": [
+        "gdb",
+        "radare2",
+        "pwntools",
+        "ILSpy"
+      ]
+    },
+    {
+      "group": "network",
+      "items": [
+        "Metasploit",
+        "NetExec",
+        "Wireshark"
+      ]
+    },
+    {
+      "group": "cracker",
+      "items": [
+        "hashcat",
+        "john"
+      ]
+    },
+    {
+      "group": "secrets",
+      "items": [
+        "trufflehog",
+        "gitleaks"
+      ]
+    },
+    {
+      "group": "dev",
+      "items": [
+        "Python",
+        "C",
+        "TypeScript",
+        "Node.js",
+        "Bash",
+        "Docker"
+      ]
+    }
+  ],
+  "hero": ""
+}
