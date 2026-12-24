@@ -9,7 +9,7 @@ import { adminPost, adminProject, CONTENT_TAG, hiddenWords } from '@/lib/data';
 import { dbMode, getDb } from '@/lib/db';
 import { renderMarkdown } from '@/lib/markdown';
 import { findLeaks, postFields, publishBlockers, type Leak } from '@/lib/opsec';
-import { REPO_KEYS } from '@/lib/repos';
+import { GROUP_KEYS, REPO_KEYS } from '@/lib/repos';
 import { slugify } from '@/lib/site';
 import type { Status } from '@/lib/types';
 import { safeHref } from '@/lib/urls';
@@ -116,7 +116,9 @@ export async function deletePost(id: string) {
 
 const ProjectInput = z.object({
   id: z.uuid().nullable(),
+  slug: line(80, 'The address'),
   name: line(80, 'The name').min(1, 'Add a name.'),
+  group: z.enum(GROUP_KEYS as [string, ...string[]]).transform((g) => g as (typeof GROUP_KEYS)[number]),
   summary: line(300, 'The summary'),
   body: z.string().max(50_000, 'The text is too long.'),
   stack: z.array(line(40, 'A stack entry').min(1)).max(12, 'Use at most 12 stack entries.'),
@@ -132,22 +134,32 @@ export async function saveProject(input: ProjectDraft, override = false): Promis
   const parsed = ProjectInput.safeParse(input);
   if (!parsed.success) return { ok: false, error: parsed.error.issues[0]!.message };
   const p = parsed.data;
+  p.slug = slugify(p.slug) || slugify(p.name);
+  if (!p.slug) return { ok: false, error: 'Add an address with letters or numbers.' };
   if (p.status === 'published') {
     if (!p.summary) return { ok: false, error: 'Add a one-sentence summary before you publish.' };
-    const leaks = findLeaks({ Name: p.name, Summary: p.summary, Text: p.body, Stack: p.stack.join('\n'), Link: p.url }, await hiddenWords());
+    const leaks = findLeaks({ Name: p.name, Address: p.slug, Summary: p.summary, Text: p.body, Stack: p.stack.join('\n'), Link: p.url }, await hiddenWords());
     if (leaks.length && !override) return { ok: false, leaks };
   }
   const db = await getDb();
-  const values = [p.name, p.summary, p.body, p.stack, p.url, p.sort, p.status];
+  const values = [p.name, p.summary, p.body, p.stack, p.url, p.sort, p.status, p.slug, p.group];
   if (p.id && !(await adminProject(p.id))) return { ok: false, error: 'This project was deleted in another tab.' };
-  const [row] = p.id
-    ? await db.q<{ id: string }>(
-        `update projects set name = $1, summary = $2, body = $3, stack = $4, url = $5, sort = $6, status = $7, updated_at = now() where id = $8::uuid returning id::text`,
-        [...values, p.id],
-      )
-    : await db.q<{ id: string }>(`insert into projects (name, summary, body, stack, url, sort, status) values ($1, $2, $3, $4, $5, $6, $7) returning id::text`, values);
-  updateTag(CONTENT_TAG);
-  return { ok: true, id: row!.id };
+  try {
+    const [row] = p.id
+      ? await db.q<{ id: string }>(
+          `update projects set name = $1, summary = $2, body = $3, stack = $4, url = $5, sort = $6, status = $7, slug = $8, topic = $9, rev = rev + 1, updated_at = now()
+           where id = $10::uuid returning id::text`,
+          [...values, p.id],
+        )
+      : await db.q<{ id: string }>(
+          `insert into projects (name, summary, body, stack, url, sort, status, slug, topic, rev) values ($1, $2, $3, $4, $5, $6, $7, $8, $9, 2) returning id::text`, values,
+        );
+    updateTag(CONTENT_TAG);
+    return { ok: true, id: row!.id };
+  } catch (error) {
+    if (isDuplicate(error)) return { ok: false, error: `Another project already uses /projects/${p.slug}. Change the address.` };
+    throw error;
+  }
 }
 
 export async function deleteProject(id: string) {

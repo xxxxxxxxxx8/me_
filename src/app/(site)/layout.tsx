@@ -11,7 +11,8 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
   // A section shows up in the menu once it has something in it.
   const nav: NavItem[] = [
     { href: '/writeups', label: 'Write-ups' },
-    ...REPO_KEYS.filter((r) => posts.some((p) => p.repo === r)).map((r) => ({ href: `/${r}`, label: REPOS[r].nav })),
+    // Training lives inside the CTF page.
+    ...REPO_KEYS.filter((r) => r !== 'training' && posts.some((p) => p.repo === r)).map((r) => ({ href: `/${r}`, label: REPOS[r].nav })),
     ...(projects.length ? [{ href: '/projects', label: 'Projects' }] : []),
     { href: '/about', label: 'About' },
     { href: '/contact', label: 'Contact' },

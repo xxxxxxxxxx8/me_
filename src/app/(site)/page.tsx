@@ -1,19 +1,22 @@
 import Link from 'next/link';
 import { Hero } from '@/components/hero';
 import { PostList } from '@/components/post-row';
+import { ProjectCards } from '@/components/project-cards';
 import { TypeLines } from '@/components/type-lines';
 import { getSettings, listProjects, listPublished } from '@/lib/data';
-import { REPO_KEYS, REPOS, type Repo } from '@/lib/repos';
-import { projectAnchor } from '@/lib/site';
+import { GROUP_KEYS, REPO_KEYS, REPOS, type Repo } from '@/lib/repos';
 
 /** The order of the shelves on the front page. */
-const ORDER: Repo[] = ['cve', 'bounty', 'htb', 'ctf'];
+const ORDER: Repo[] = ['cve', 'bounty', 'htb', 'ctf', 'training'];
 
 export default async function Home() {
   const [settings, posts, projects] = await Promise.all([getSettings(), listPublished(), listProjects()]);
   const shelves = [...ORDER, ...REPO_KEYS.filter((r) => !ORDER.includes(r))]
     .map((repo) => ({ repo, posts: posts.filter((p) => p.repo === repo) }))
     .filter((s) => s.posts.length);
+  // One project from every topic, then the next ones, until six are found.
+  const byTopic = GROUP_KEYS.map((g) => projects.filter((p) => p.group === g));
+  const shown = [0, 1, 2].flatMap((n) => byTopic.flatMap((list) => list.slice(n, n + 1))).slice(0, 6);
 
   return (
     <>
@@ -56,21 +59,13 @@ export default async function Home() {
       ) : null}
 
       {projects.length ? (
-        <section className="band" aria-labelledby="projects">
+        <section className="band is-stacked" aria-labelledby="projects">
           <div className="band-head">
             <h2 id="projects">Things I built</h2>
-            <p>Security tools, a game, and small versions of programs I use every day.</p>
-            {projects.length > 6 ? <Link href="/projects">All {projects.length} projects</Link> : null}
+            <p>Security tools, a language model, a blockchain, a game, and small versions of programs I use every day.</p>
+            {projects.length > shown.length ? <Link href="/projects">All {projects.length} projects</Link> : null}
           </div>
-          <ul className="tools">
-            {projects.slice(0, 6).map((p) => (
-              <li key={p.id}>
-                <h3><Link href={`/projects#${projectAnchor(p)}`}>{p.name}</Link></h3>
-                <p>{p.summary}</p>
-                <p className="stack">{p.stack.join(', ')}</p>
-              </li>
-            ))}
-          </ul>
+          <ProjectCards projects={shown} />
         </section>
       ) : null}
 

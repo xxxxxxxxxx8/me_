@@ -1,17 +1,24 @@
 import 'server-only';
 import { readFile, readdir } from 'node:fs/promises';
 import path from 'node:path';
+import { GROUPS } from './repos.ts';
 import type { Post, Project, Settings } from './types.ts';
 
 /** Starter content from ./content. Used to fill a new database, and as the read-only fallback. */
 const ROOT = path.join(process.cwd(), 'content');
 
-type PostHead = Omit<Post, 'id' | 'body' | 'updatedAt' | 'rev'>;
+export type StarterPost = Omit<Post, 'id' | 'updatedAt' | 'rev'>;
+export type StarterProject = Omit<Project, 'id'>;
 
-export function parsePost(file: string): Omit<Post, 'id' | 'updatedAt' | 'rev'> {
+/** A file is a ---json header with the details, then the text. */
+function parse<T>(file: string): { head: Partial<T>; body: string } {
   const match = /^---json\n([\s\S]*?)\n---\n([\s\S]*)$/.exec(file);
-  if (!match) throw new Error('Post file needs a ---json header.');
-  const head = JSON.parse(match[1]!) as Partial<PostHead>;
+  if (!match) throw new Error('The file needs a ---json header.');
+  return { head: JSON.parse(match[1]!) as Partial<T>, body: match[2]!.trim() + '\n' };
+}
+
+export function parsePost(file: string): StarterPost {
+  const { head, body } = parse<StarterPost>(file);
   if (!head.repo || !head.slug || !head.title) throw new Error('Post header needs repo, slug and title.');
   return {
     repo: head.repo,
@@ -24,19 +31,29 @@ export function parsePost(file: string): Omit<Post, 'id' | 'updatedAt' | 'rev'> 
     notes: head.notes ?? '',
     status: head.status ?? 'draft',
     publishedOn: head.publishedOn ?? null,
-    body: match[2]!.trim() + '\n',
+    body,
   };
 }
 
-export async function starterPosts(): Promise<Omit<Post, 'id' | 'updatedAt' | 'rev'>[]> {
-  const dir = path.join(ROOT, 'posts');
-  const names = (await readdir(dir)).filter((n) => n.endsWith('.md')).sort();
-  return Promise.all(names.map(async (n) => parsePost(await readFile(path.join(dir, n), 'utf8'))));
+export function parseProject(file: string): StarterProject {
+  const { head, body } = parse<StarterProject>(file);
+  if (!head.slug || !head.name || !head.group || !Object.hasOwn(GROUPS, head.group)) throw new Error('Project header needs slug, name and a known group.');
+  return {
+    slug: head.slug, name: head.name, group: head.group, summary: head.summary ?? '', body, stack: head.stack ?? [],
+    url: head.url ?? '', status: head.status ?? 'draft', sort: head.sort ?? 999,
+  };
 }
 
-export async function starterProjects(): Promise<Omit<Project, 'id'>[]> {
-  return JSON.parse(await readFile(path.join(ROOT, 'projects.json'), 'utf8'));
+async function read<T>(folder: string, parseFile: (file: string) => T): Promise<T[]> {
+  const dir = path.join(ROOT, folder);
+  const names = (await readdir(dir)).filter((n) => n.endsWith('.md')).sort();
+  return Promise.all(names.map(async (n) => {
+    try { return parseFile(await readFile(path.join(dir, n), 'utf8')); } catch (error) { throw new Error(`content/${folder}/${n}: ${(error as Error).message}`); }
+  }));
 }
+
+export const starterPosts = () => read('posts', parsePost);
+export const starterProjects = async () => (await read('projects', parseProject)).sort((a, b) => a.sort - b.sort || a.name.localeCompare(b.name));
 
 export async function starterSettings(): Promise<Settings> {
   return JSON.parse(await readFile(path.join(ROOT, 'settings.json'), 'utf8'));

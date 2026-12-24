@@ -1,4 +1,4 @@
-/** The four shelves write-ups live on. The URL of a post is `/<repo>/<slug>`. */
+/** The shelves write-ups live on. The URL of a post is `/<repo>/<slug>`. */
 export const REPOS = {
   bounty: {
     name: 'Bounty notes',
@@ -21,6 +21,12 @@ export const REPOS = {
     intro: 'Challenges taken apart step by step, each with a script you can run yourself.',
     clearance: { ended: 'The event is over or the room is public' },
   },
+  training: {
+    name: 'Training',
+    nav: 'Training',
+    intro: 'Practice platforms and old challenges, solved again from the start: one idea at a time, with a script that repeats it.',
+    clearance: { public: 'The platform allows write-ups' },
+  },
   htb: {
     name: 'Hack The Box',
     nav: 'Hack The Box',
@@ -37,6 +43,20 @@ export const isRepo = (v: string): v is Repo => Object.hasOwn(REPOS, v);
 export const CATEGORIES: Record<string, string> = {
   web: 'Web', reversing: 'Reversing', forensics: 'Forensics', crypto: 'Crypto', pwn: 'Pwn', misc: 'Misc',
 };
+
+/** Projects are grouped by these, in this order. */
+export const GROUPS = {
+  security: 'Security tools',
+  ai: 'Language models and machine learning',
+  blockchain: 'Blockchain',
+  systems: 'Systems and networks',
+  games: 'Games and graphics',
+  web: 'Web and bots',
+  basics: 'First steps in C, C++ and Python',
+} as const;
+
+export type Group = keyof typeof GROUPS;
+export const GROUP_KEYS = Object.keys(GROUPS) as Group[];
 
 /** Headings the editor drops in when a new post is empty. */
 export const TEMPLATES: Record<Repo, string> = {
@@ -78,6 +98,16 @@ Show the same request failing where it should fail.
 
 ## What it teaches
 `,
+  training: `## The exercise
+
+## The wrong line
+
+## The way in
+
+## How to fix it
+
+## What it teaches
+`,
   htb: `## Recon
 
 \`\`\`console title="nmap"
@@ -99,5 +129,6 @@ export const FACT_LABELS: Record<Repo, string[]> = {
   bounty: ['Weakness', 'Tested on', 'Target'],
   cve: ['CVE', 'Severity', 'Affected', 'Found by', 'My part'],
   ctf: ['Event', 'Solved', 'Weakness'],
+  training: ['Platform', 'Challenges', 'Weakness', 'Tools'],
   htb: ['Machine', 'System', 'Difficulty', 'Rooted'],
 };

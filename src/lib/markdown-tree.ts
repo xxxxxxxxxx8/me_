@@ -5,6 +5,7 @@ import remarkParse from 'remark-parse';
 import remarkRehype from 'remark-rehype';
 import { unified } from 'unified';
 import { SKIP, visit } from 'unist-util-visit';
+import { isDemo } from './demos.ts';
 import { slugify } from './site.ts';
 import { ownImage, safeHref } from './urls.ts';
 
@@ -18,8 +19,8 @@ const text = (value: string): ElementContent => ({ type: 'text', value });
 const isElement = (node: unknown, tag?: string): node is Element =>
   (node as Element)?.type === 'element' && (!tag || (node as Element).tagName === tag);
 
-const LANG: Record<string, string> = { console: 'shellsession', sh: 'bash', shell: 'bash', js: 'javascript', ts: 'typescript', py: 'python', rb: 'ruby', cs: 'csharp', yml: 'yaml', dockerfile: 'docker', ps1: 'powershell' };
-const LABEL: Record<string, string> = { shellsession: 'Terminal', bash: 'Shell', http: 'HTTP', json: 'JSON', javascript: 'JavaScript', typescript: 'TypeScript', python: 'Python', ruby: 'Ruby', csharp: 'C#', c: 'C', sql: 'SQL', yaml: 'YAML', xml: 'XML', html: 'HTML', diff: 'Diff', docker: 'Dockerfile', php: 'PHP', java: 'Java', go: 'Go', asm: 'Assembly', powershell: 'PowerShell' };
+const LANG: Record<string, string> = { console: 'shellsession', sh: 'bash', shell: 'bash', js: 'javascript', ts: 'typescript', py: 'python', rb: 'ruby', cs: 'csharp', yml: 'yaml', dockerfile: 'docker', ps1: 'powershell', sol: 'solidity', makefile: 'make' };
+const LABEL: Record<string, string> = { shellsession: 'Terminal', bash: 'Shell', http: 'HTTP', json: 'JSON', javascript: 'JavaScript', typescript: 'TypeScript', python: 'Python', ruby: 'Ruby', csharp: 'C#', c: 'C', sql: 'SQL', yaml: 'YAML', xml: 'XML', html: 'HTML', diff: 'Diff', docker: 'Dockerfile', php: 'PHP', java: 'Java', go: 'Go', asm: 'Assembly', powershell: 'PowerShell', solidity: 'Solidity', cpp: 'C++', make: 'Makefile', ini: 'Settings' };
 const CALLOUTS: Record<string, string> = { NOTE: 'Note', TIP: 'Tip', WARNING: 'Careful', IMPORTANT: 'Important', CAUTION: 'Careful' };
 
 export type TocEntry = { id: string; text: string };
@@ -70,6 +71,10 @@ export async function markdownTree(source: string, highlight: Highlight, about =
       const meta = String((code.data as { meta?: string } | undefined)?.meta ?? '');
       const title = /title="([^"]*)"/.exec(meta)?.[1] ?? LABEL[lang] ?? 'Text';
       const value = toString(code).replace(/\n$/, '');
+      if (given === 'demo' && isDemo(value.trim())) {
+        parent.children[index] = el('live-demo', { name: value.trim() });
+        return SKIP;
+      }
       const inner = el('code', {}, [text(value)]);
       parent.children[index] = el('figure', { className: ['code'] }, [
         el('figcaption', {}, [el('span', {}, [text(title)]), el('copy-button', {})]),

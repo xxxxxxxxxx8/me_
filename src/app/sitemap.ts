@@ -10,5 +10,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     ...['', '/writeups', ...new Set(posts.map((p) => `/${p.repo}`)), ...(projects.length ? ['/projects'] : []), '/about', '/contact'].map((path) => ({ url: `${base}${path}` })),
     ...posts.map((p) => ({ url: `${base}/${p.repo}/${p.slug}`, lastModified: p.updatedAt })),
+    ...projects.map((p) => ({ url: `${base}/projects/${p.slug}` })),
   ];
 }

@@ -3,6 +3,7 @@ import { useRouter } from 'next/navigation';
 import { useState, useTransition } from 'react';
 import { deleteProject, saveProject } from '@/app/admin/actions';
 import type { Leak } from '@/lib/opsec';
+import { GROUP_KEYS, GROUPS, type Group } from '@/lib/repos';
 import type { Project } from '@/lib/types';
 import { ConfirmButton } from './confirm-button';
 import { LeakList } from './leak-list';
@@ -11,7 +12,7 @@ export function ProjectEditor({ project, nextSort }: { project: Project | null; 
   const router = useRouter();
   const id = project?.id ?? null;
   const [f, setF] = useState({
-    name: project?.name ?? '', summary: project?.summary ?? '', body: project?.body ?? '', stack: project?.stack.join(', ') ?? '',
+    name: project?.name ?? '', slug: project?.slug ?? '', group: project?.group ?? ('security' as Group), summary: project?.summary ?? '', body: project?.body ?? '', stack: project?.stack.join(', ') ?? '',
     url: project?.url ?? '', sort: String(project?.sort ?? nextSort), live: project?.status === 'published',
   });
   const [notice, setNotice] = useState<{ ok: boolean; text: string } | null>(null);
@@ -26,7 +27,7 @@ export function ProjectEditor({ project, nextSort }: { project: Project | null; 
     start(async () => {
       const result = await saveProject(
         {
-          id, name: f.name, summary: f.summary, body: f.body, url: f.url, sort: Math.max(0, Math.trunc(Number(f.sort)) || 0),
+          id, name: f.name, slug: f.slug, group: f.group, summary: f.summary, body: f.body, url: f.url, sort: Math.max(0, Math.trunc(Number(f.sort)) || 0),
           stack: f.stack.split(',').map((s) => s.trim()).filter(Boolean), status: f.live ? 'published' : 'draft',
         },
         override,
@@ -40,7 +41,7 @@ export function ProjectEditor({ project, nextSort }: { project: Project | null; 
       setLeaks([]);
       setOverride(false);
       if (!id) return router.push('/admin/projects'); // the list shows the new one
-      setNotice({ ok: true, text: f.live ? 'Saved. The projects page is up to date.' : 'Draft saved.' });
+      setNotice({ ok: true, text: f.live ? 'Saved. The project page is up to date.' : 'Draft saved.' });
     });
   };
 
@@ -56,6 +57,8 @@ export function ProjectEditor({ project, nextSort }: { project: Project | null; 
         </div>
       ) : null}
       <label className="field"><span>Name</span><input value={f.name} required maxLength={80} onChange={(e) => set({ name: e.target.value })} /></label>
+      <label className="field"><span>Address <small>Stays the same when you change the name. Empty means: made from the name.</small></span><input value={f.slug} maxLength={80} spellCheck={false} placeholder="my-project" onChange={(e) => set({ slug: e.target.value })} /></label>
+      <label className="field is-short"><span>Topic</span><select value={f.group} onChange={(e) => set({ group: e.target.value as Group })}>{GROUP_KEYS.map((g) => <option key={g} value={g}>{GROUPS[g]}</option>)}</select></label>
       <label className="field"><span>Summary <small>One sentence</small></span><textarea rows={2} maxLength={300} value={f.summary} onChange={(e) => set({ summary: e.target.value })} /></label>
       <label className="field"><span>Text <small>Markdown</small></span><textarea rows={12} className="mono" value={f.body} onChange={(e) => set({ body: e.target.value })} /></label>
       <label className="field"><span>Built with <small>Separated by commas</small></span><input value={f.stack} onChange={(e) => set({ stack: e.target.value })} /></label>

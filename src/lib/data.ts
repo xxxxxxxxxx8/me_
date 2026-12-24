@@ -59,10 +59,21 @@ export const getPublished = cached('post', async (repo: Repo, slug: string): Pro
   return row ? { ...row, words: wordCount(row.body) } : null;
 });
 
-export const listProjects = cached('projects', async (): Promise<Project[]> => {
-  if (dbMode === 'readonly') return (await starterProjects()).filter((p) => p.status === 'published').map((p) => ({ ...p, id: p.name }));
-  const db = await getDb();
-  return db.q<Project>(`select id::text, name, summary, body, stack, url, status, sort from projects where status = 'published' order by sort, name`);
+const PROJECT = `id::text, slug, name, topic as "group", summary, body, stack, url, status, sort`;
+
+export type ProjectCard = Pick<Project, 'slug' | 'name' | 'group' | 'summary' | 'stack'> & { shot: string; live: boolean };
+
+export const listProjects = cached('projects', async (): Promise<ProjectCard[]> => {
+  const all = dbMode === 'readonly'
+    ? (await starterProjects()).filter((p) => p.status === 'published')
+    : await (await getDb()).q<Project>(`select ${PROJECT} from projects where status = 'published' order by sort, name`);
+  return all.map(({ slug, name, group, summary, stack, body }) => ({ slug, name, group, summary, stack, shot: firstImage(body), live: /^```demo$/m.test(body) }));
+});
+
+export const getProject = cached('project', async (slug: string): Promise<Omit<Project, 'id'> | null> => {
+  if (dbMode === 'readonly') return (await starterProjects()).find((p) => p.status === 'published' && p.slug === slug) ?? null;
+  const [row] = await (await getDb()).q<Project>(`select ${PROJECT} from projects where status = 'published' and slug = $1`, [slug]);
+  return row ?? null;
 });
 
 async function readSettings(): Promise<Settings> {
@@ -82,9 +93,9 @@ export const adminSettings = readSettings;
 export const adminPosts = async () => (await getDb()).q<Post>(`select ${POST} from posts order by updated_at desc`);
 export const adminPost = async (id: string) => (await (await getDb()).q<Post>(`select ${POST} from posts where id::text = $1`, [id]))[0];
 export const adminProjects = async () =>
-  (await getDb()).q<Project>(`select id::text, name, summary, body, stack, url, status, sort from projects order by sort, name`);
+  (await getDb()).q<Project>(`select ${PROJECT} from projects order by sort, name`);
 export const adminProject = async (id: string) =>
-  (await (await getDb()).q<Project>(`select id::text, name, summary, body, stack, url, status, sort from projects where id::text = $1`, [id]))[0];
+  (await (await getDb()).q<Project>(`select ${PROJECT} from projects where id::text = $1`, [id]))[0];
 export const adminMedia = async () =>
   (await getDb()).q<Media & { used: boolean }>(
     `select m.id::text, m.name, m.width, m.height, m.bytes, ${iso('m.created_at')} as "createdAt",

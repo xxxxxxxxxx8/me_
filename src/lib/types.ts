@@ -1,4 +1,4 @@
-import type { Repo } from './repos.ts';
+import type { Group, Repo } from './repos.ts';
 
 export type Status = 'draft' | 'published';
 export type Fact = { label: string; value: string };
@@ -26,7 +26,10 @@ export type PublicPost = Omit<Post, 'notes' | 'clearance' | 'status' | 'id' | 'r
 
 export type Project = {
   id: string;
+  /** The address: `/projects/<slug>`. */
+  slug: string;
   name: string;
+  group: Group;
   summary: string;
   body: string;
   stack: string[];

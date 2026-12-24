@@ -28,6 +28,11 @@ export const SCHEMA = [
     sort int not null default 0,
     updated_at timestamptz not null default now()
   )`,
+  // Added later, so a database that is older than these gets them too.
+  `alter table projects add column if not exists slug text not null default ''`,
+  `alter table projects add column if not exists topic text not null default 'basics'`,
+  `alter table projects add column if not exists rev int not null default 1`,
+  `create unique index if not exists projects_slug on projects (slug) where slug <> ''`,
   `create table if not exists media (
     id uuid primary key default gen_random_uuid(),
     name text not null,

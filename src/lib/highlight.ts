@@ -43,6 +43,7 @@ const highlighter = () =>
       import('shiki/langs/go.mjs'), import('shiki/langs/sql.mjs'), import('shiki/langs/yaml.mjs'),
       import('shiki/langs/xml.mjs'), import('shiki/langs/html.mjs'), import('shiki/langs/diff.mjs'),
       import('shiki/langs/docker.mjs'), import('shiki/langs/powershell.mjs'), import('shiki/langs/asm.mjs'),
+      import('shiki/langs/solidity.mjs'), import('shiki/langs/cpp.mjs'), import('shiki/langs/make.mjs'), import('shiki/langs/ini.mjs'),
     ],
   }));
 

@@ -3,6 +3,7 @@ import { toJsxRuntime } from 'hast-util-to-jsx-runtime';
 import type { ReactNode } from 'react';
 import { Fragment, jsx, jsxs } from 'react/jsx-runtime';
 import { CopyButton } from '@/components/copy-button';
+import { Demo } from '@/components/demos';
 import { SmartLink } from '@/components/smart-link';
 import { highlight } from './highlight.ts';
 import { markdownTree, type TocEntry } from './markdown-tree.ts';
@@ -13,7 +14,7 @@ export async function renderMarkdown(source: string, about = ''): Promise<{ cont
   const content = toJsxRuntime(tree, {
     Fragment, jsx: jsx as never, jsxs: jsxs as never,
     tableCellAlignToStyle: false, // it would write inline styles, which the content policy blocks
-    components: { a: SmartLink, 'copy-button': CopyButton } as never,
+    components: { a: SmartLink, 'copy-button': CopyButton, 'live-demo': Demo } as never,
   });
   return { content, toc };
 }
