@@ -1,4 +1,4 @@
-# Google CTF 2018, Beginner's Quest: Floppy and Floppy 2. get.sh downloads foo.ico, then: python3 floppy.py foo.ico
+# Google CTF 2018, Beginner's Quest: Floppy and Floppy 2. run.sh downloads foo.ico and starts this: python3 floppy.py foo.ico
 # It opens the ZIP behind the icon and runs www.com, a DOS program, in a small interpreter. The output comes out unchanged,
 # so look at it twice: once as it is, and once with "| cat -v".
 import sys

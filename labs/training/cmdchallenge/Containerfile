@@ -1,0 +1,6 @@
+# A computer after a bad day: bash still runs, and every program in /bin and /sbin is gone.
+FROM docker.io/library/debian:trixie-slim
+RUN cp /bin/bash /bin/sleep /usr/local/bin/ \
+ && mv /usr/local/bin/sleep /usr/local/bin/oops-this-will-delete-bin-dirs \
+ && cp /bin/rm /tmp/rm && /tmp/rm -f /usr/bin/* /usr/sbin/* && /tmp/rm -f /tmp/rm
+CMD ["/usr/local/bin/bash"]

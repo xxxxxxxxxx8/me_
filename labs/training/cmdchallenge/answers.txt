@@ -1,0 +1,60 @@
+# My answers to the 59 public tasks of cmdchallenge.com: the name of the task, a tab, one command. run.sh checks them all.
+12days_1	ls
+12days_2	grep laugh night-before-christmas.txt
+12days_3	head -3 night-before-christmas.txt
+12days_4	tail -4 night-before-christmas.txt
+12days_5	grep -i '^the ' night-before-christmas.txt
+12days_6	grep '!$' night-before-christmas.txt
+12days_7	printf '%s\n' Santa*
+12days_8	mv Elves/* Workshop/
+12days_9	find . -type f -printf '%f\n'
+12days_10	sort lords.txt
+12days_11	grep -rh '♫ piping ♫' .
+12days_12	cat twelve-days-of-shell.txt
+oops_cwd	pwd
+oops_list_files	echo *
+oops_print_file_contents	echo "$(<my-dissertation.txt)"
+oops_print_process	for p in /proc/[0-9]*; do read -rd '' name < $p/cmdline; echo "$name"; done
+oops_kill_a_process	for p in /proc/[0-9]*; do read -rd '' name < $p/cmdline; [[ $name == *oops-this* ]] && kill ${p#/proc/}; done
+hello_world	echo hello world
+current_working_directory	pwd
+list_files	ls
+print_file_contents	cat access.log
+last_lines	tail -5 access.log
+create_file	touch take-the-command-challenge
+create_directory	mkdir -p tmp/files
+copy_file	cp take-the-command-challenge tmp/files/
+move_file	mv take-the-command-challenge tmp/files/
+create_symlink	ln -s tmp/files/take-the-command-challenge .
+delete_files	find . -mindepth 1 -delete
+remove_files_with_extension	find . -name '*.doc' -delete
+find_string_in_a_file	grep GET access.log
+search_for_files_containing_string	grep -l 500 *
+search_for_files_by_extension	ls access.log*
+search_for_string_in_files_recursive	grep -rh --include='access.log*' 500 .
+extract_ip_addresses	grep -rhoE --include='access.log*' '([0-9]+\.){3}[0-9]+' .
+count_files	ls -A | wc -l
+simple_sort	sort access.log
+count_string_in_line	grep -c GET access.log
+split_on_a_char	tr ';' '\n' < split-me.txt
+print_number_sequence	echo {1..100}
+replace_text_in_files	find . -name '*.txt' -exec sed -i 's/challenges are difficult//g' {} +
+sum_all_numbers	awk '{ sum += $1 } END { print sum }' sum-me.txt
+just_the_files	find . -type f -printf '%f\n'
+remove_extensions_from_files	find . -type f -name '*.*' -exec bash -c 'for f; do mv "$f" "${f%.*}"; done' _ {} +
+replace_spaces_in_filenames	ls | tr ' ' .
+dirs_containing_files_with_extension	find . -name '*.tf' -printf '%h\n' | sort -u
+files_starting_with_a_number	find . -type f -name '[0-9]*' -printf '%f\n'
+print_nth_line	sed -n 25p faces.txt
+reverse_readme	tac reverse-me.txt
+remove_duplicate_lines	awk '!seen[$0]++' faces.txt
+find_primes	sort -u random-numbers.txt | factor | awk 'NF == 2' | wc -l
+print_common_lines	comm -12 <(cut -d' ' -f1 access.log.1 | sort -u) <(cut -d' ' -f1 access.log.2 | sort -u)
+print_line_before	find . -name 'access.log*' -exec awk 'FNR > 1 && /404/ { print last } { last = $0 }' {} +
+print_files_if_different	for f in *.bin; do cmp -s "$f" base.bin || echo "$f"; done
+nested_dirs	cat .../*/.*flag.txt
+find_tabs_in_a_file	grep -c $'\t' file-with-tabs.txt
+remove_files_without_extension	find . -type f ! -name '*.txt' ! -name '*.exe' -delete
+remove_files_with_a_dash	rm -- -*
+print_sorted_by_key	sort -u ps-ef1 ps-ef2 | sort -nk2
+IPv4_listening_ports	awk '$1 == "tcp" && $6 == "LISTEN" { sub(/.*:/, "", $4); print $4 }' netstat.out | sort -rn

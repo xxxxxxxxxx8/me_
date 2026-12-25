@@ -34,7 +34,7 @@ A program that shows pictures reads a file from the front. A ZIP keeps its table
 
 ## A program you could type
 
-`www.com` is a DOS program of 225 bytes, and apart from three line endings every byte is a character from the keyboard. It starts like this:
+`www.com` is a DOS program of 225 bytes, and apart from three line break characters you could type every byte of it on a keyboard. It starts like this:
 
 ```text
 hD7X-t6ug_hl(]Wh8$^15GG1-hbrX5prPYGW^QFIuxYGFK…

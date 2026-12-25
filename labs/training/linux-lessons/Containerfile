@@ -1,0 +1,7 @@
+# A small Debian for the ten lessons: a user without rights, a cron job that somebody set up badly, and a copy of id with the setuid bit.
+FROM docker.io/library/debian:trixie-slim
+RUN apt-get update -q && apt-get install -y -q --no-install-recommends cron file git openssh-client && rm -rf /var/lib/apt/lists/*
+RUN useradd -m guest \
+ && printf '* * * * * root /opt/backup.sh\n' > /etc/cron.d/backup && chmod 644 /etc/cron.d/backup \
+ && printf '#!/bin/sh\ncp -r /etc/hostname /var/backups/\n' > /opt/backup.sh && chmod 777 /opt/backup.sh \
+ && cp /usr/bin/id /usr/local/bin/id-of-root && chmod 4755 /usr/local/bin/id-of-root
