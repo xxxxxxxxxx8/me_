@@ -8,6 +8,7 @@ import './demos.css';
 const DEMOS: Record<DemoName, ComponentType> = {
   'language-model': dynamic(() => import('./language-model').then((m) => m.LanguageModelDemo)),
   'llm-history': dynamic(() => import('./llm-history').then((m) => m.LlmHistoryDemo)),
+  rag: dynamic(() => import('./rag').then((m) => m.RagDemo)),
 };
 
 export function Demo({ name }: { name: string }) {

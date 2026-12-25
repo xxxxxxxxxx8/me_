@@ -4,6 +4,7 @@ import { starterPosts, starterProjects, starterSettings } from './content.ts';
 import { dbKey, dbMode, getDb } from './db.ts';
 import type { Repo } from './repos.ts';
 import type { Media, Message, Post, Project, PublicPost, Settings } from './types.ts';
+import { toPassages, type Passage } from './passages.ts';
 import { firstImage } from './urls.ts';
 
 export const CONTENT_TAG = 'content';
@@ -74,6 +75,25 @@ export const getProject = cached('project', async (slug: string): Promise<Omit<P
   if (dbMode === 'readonly') return (await starterProjects()).find((p) => p.status === 'published' && p.slug === slug) ?? null;
   const [row] = await (await getDb()).q<Project>(`select ${PROJECT} from projects where status = 'published' and slug = $1`, [slug]);
   return row ?? null;
+});
+
+/** Every section of every published write-up and project, as plain text: what the question-answering demo searches. */
+export const listPassages = cached('passages', async (): Promise<Passage[]> => {
+  const pages: { url: string; title: string; body: string; about: string[] }[] = [];
+  const facts = (list: { value: string }[]) => list.map((f) => f.value);
+  if (dbMode === 'readonly') {
+    for (const p of await starterPosts()) if (p.status === 'published' && p.publishedOn) pages.push({ url: `/${p.repo}/${p.slug}`, title: p.title, body: p.body, about: [...p.tags, ...facts(p.facts)] });
+    for (const p of await starterProjects()) if (p.status === 'published') pages.push({ url: `/projects/${p.slug}`, title: p.name, body: p.body, about: p.stack });
+  } else {
+    const db = await getDb();
+    for (const p of await db.q<{ repo: string; slug: string; title: string; body: string; tags: string[]; facts: { value: string }[] }>(
+      `select repo, slug, title, body, tags, facts from posts where status = 'published' and published_on is not null order by published_on desc`,
+    )) pages.push({ url: `/${p.repo}/${p.slug}`, title: p.title, body: p.body, about: [...p.tags, ...facts(p.facts)] });
+    for (const p of await db.q<{ slug: string; name: string; body: string; stack: string[] }>(`select slug, name, body, stack from projects where status = 'published' order by sort, name`)) {
+      pages.push({ url: `/projects/${p.slug}`, title: p.name, body: p.body, about: p.stack });
+    }
+  }
+  return pages.flatMap((p) => toPassages(p.url, p.title, p.body, p.about));
 });
 
 async function readSettings(): Promise<Settings> {
