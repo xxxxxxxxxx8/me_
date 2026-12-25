@@ -22,6 +22,8 @@ next-env.d.ts
 # tooling
 .vercel
 .browser-live/
+# an agent tool keeps a whole browser profile here, with cookies and saved logins
+.kimi/
 .DS_Store
 npm-debug.log*
 
