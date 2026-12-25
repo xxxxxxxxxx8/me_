@@ -16,9 +16,18 @@
 
 Write-ups with a lab, a proof and a control. CVE research, CTF solves, and programs I wrote to see how things work underneath. This repository is the whole site: the pages, the labs behind the write-ups, and the dashboard I publish from.
 
-| 1st | 1st | 4th | 6th | 42 | ALX |
-| :-: | :-: | :-: | :-: | :-: | :-: |
-| in Morocco on [CTFtime](https://ctftime.org/team/368396) 2025, with M4SEC | NullHut CTF 2025 | RSTCON 2025, of 446 teams | FortID CTF 2025, of 553 teams | common core, finished | software engineering, finished |
+<table>
+  <tr>
+    <td align="center" width="33%"><b>1st</b><br>in Morocco on <a href="https://ctftime.org/team/368396">CTFtime</a> 2025, with M4SEC</td>
+    <td align="center" width="33%"><b>1st</b><br>NullHut CTF 2025</td>
+    <td align="center" width="33%"><b>4th</b><br>RSTCON 2025, of 446 teams</td>
+  </tr>
+  <tr>
+    <td align="center"><b>6th</b><br>FortID CTF 2025, of 553 teams</td>
+    <td align="center"><b>42</b><br>common core, finished</td>
+    <td align="center"><b>ALX</b><br>software engineering, finished</td>
+  </tr>
+</table>
 
 ## Look inside
 
@@ -64,14 +73,15 @@ Write-ups with a lab, a proof and a control. CVE research, CTF solves, and progr
 ## How it works
 
 ```mermaid
-flowchart LR
-  files["Files in content/"] -- "whenever one changes" --> db[("Postgres")]
+flowchart TB
   dash["Dashboard"] --> words{"A hidden word in it?"}
-  words -- "no" --> db
   words -- "yes, look again" --> dash
+  words -- "no" --> db[("Postgres")]
+  files["Files in content/"] -- "whenever one changes" --> db
   shot["Screenshot"] -- "decoded and written again" --> db
-  db --> pages["Cached pages"] --> you["You"]
+  db --> pages["Cached pages"]
   dash -. "publishing clears the cache" .-> pages
+  pages --> you["You"]
 ```
 
 Next.js, React, TypeScript and Postgres, on Vercel. The Markdown reader, the search and the dashboard are part of the site, not services from somewhere else. Without a database the site still works, but only for reading.
