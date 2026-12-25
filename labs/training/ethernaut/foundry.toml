@@ -1,0 +1,10 @@
+[profile.default]
+evm_version = "prague" # the same as in the game
+remappings = [
+  "ethernaut/=lib/ethernaut/contracts/src/levels/",
+  "openzeppelin-contracts-06/=lib/openzeppelin-06/contracts/",
+  "openzeppelin-contracts-08/=lib/openzeppelin-08/contracts/",
+]
+
+[lint]
+lint_on_build = false
