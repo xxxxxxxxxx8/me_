@@ -119,14 +119,14 @@ export function LlmHistoryDemo() {
     <section className="hist" aria-label="Two ways to read a sentence" ref={box}>
       <div className="hist-panels">
         <div className="hist-panel">
-          <h3>2016: one memory, passed along</h3>
+          <h2>2016: one memory, passed along</h2>
           <p>A recurrent network reads one token, mixes it into its memory and passes the memory on to the next step. Whatever it wants to keep has to survive every step after it.</p>
           {chips(kept, 'How much of each token is left in the memory')}
           <p className="lm-note">A drawing: each step keeps 70% of the old memory. A real network learns what to keep, but it still has only this one memory.</p>
           <p className="hist-count"><strong>{at}</strong> steps one after the other, to get this far</p>
         </div>
         <div className="hist-panel">
-          <h3>2017 to today: attention</h3>
+          <h2>2017 to today: attention</h2>
           <p>The newest token looks straight at every token before it and takes what it needs, however far back. Measured in my model: layer {layer + 1}, head {head + 1}.</p>
           {chips(looks, 'How much the newest token takes from each token')}
           <p className="lm-note">

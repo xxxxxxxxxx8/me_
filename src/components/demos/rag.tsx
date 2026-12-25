@@ -89,7 +89,7 @@ export function RagDemo() {
       ) : (
         <>
           <div className="rag-step">
-            <h3>1. Search: the three best sections out of {size}</h3>
+            <h2>1. Search: the three best sections out of {size}</h2>
             {hits.length ? (
               <ol className="rag-hits">
                 {hits.map((h, i) => (
@@ -112,12 +112,12 @@ export function RagDemo() {
           </div>
 
           <details className="rag-step rag-prompt">
-            <summary><h3>2. The prompt: what a model would read</h3></summary>
+            <summary><h2>2. The prompt: what a model would read</h2></summary>
             <pre><code>{`System: ${SYSTEM}\n\n${prompt(question, hits)}`}</code></pre>
           </details>
 
           <div className="rag-step">
-            <h3>3. The answer</h3>
+            <h2>3. The answer</h2>
             {scene ? (
               <div className="rag-answer">
                 <p className="lm-note">Recorded on {recording!.recordedOn} with {recording!.model} on my own computer, at temperature 0. It read {scene.tokens.read} tokens and wrote {scene.tokens.written}.</p>

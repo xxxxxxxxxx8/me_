@@ -192,10 +192,10 @@ function Inside({ model, run, step, stage }: { model: LanguageModel; run: Run; s
 
   return (
     <div className="lm-inside" aria-live="off">
-      <h3>How the model chose {winner}</h3>
+      <h2>How the model chose {winner}</h2>
       <ol className="lm-stages">
         <li className={open('tokens') ? 'is-open' : ''}>
-          <h4>The text, cut into tokens</h4>
+          <h3>The text, cut into tokens</h3>
           <p>The model knows {size.toLocaleString('en')} pieces of text, and everything it reads is cut into them. Each piece has a number. The first one is the end mark of the text before: that is how the model knows that a new description starts.</p>
           <p className="lm-chips is-small">
             {hidden ? <span className="lm-chip is-gone">{hidden} before</span> : null}
@@ -203,17 +203,17 @@ function Inside({ model, run, step, stage }: { model: LanguageModel; run: Run; s
           </p>
         </li>
         <li className={open('numbers') ? 'is-open' : ''}>
-          <h4>The last token becomes {width} numbers</h4>
+          <h3>The last token becomes {width} numbers</h3>
           <p>Tokens with a similar use get similar numbers. Grey is near zero, blue below, red above.</p>
           <Numbers values={step.trace.embedded} />
         </li>
         <li className={`is-wide${open('layer 1') ? ' is-open' : ''}`}>
-          <h4>Four layers: look back, then think</h4>
+          <h3>Four layers: look back, then think</h3>
           <p>In each layer {heads} heads look back at the earlier tokens, each in its own way: the brighter a square, the more that token counted. Then the layer works on what it found. The last row says what the model would answer if it stopped after that layer.</p>
           <Grid model={model} step={step} shown={shown} hidden={hidden} layers={Math.max(0, Math.min(step.trace.layers.length, stage - 2))} />
         </li>
         <li className={open('scores') ? 'is-open' : ''}>
-          <h4>Every token gets a chance</h4>
+          <h3>Every token gets a chance</h3>
           <p>At the end each of the {size.toLocaleString('en')} tokens gets a score, and the scores become chances that add up to 100%.{step.heat > 0 ? ` Heat ${step.heat.toFixed(1)} is already counted in.` : ''}</p>
           <ol className="lm-bars">
             {top.map((id) => (
@@ -226,7 +226,7 @@ function Inside({ model, run, step, stage }: { model: LanguageModel; run: Run; s
           </ol>
         </li>
         <li className={open('dice') ? 'is-open' : ''}>
-          <h4>A dice roll picks one</h4>
+          <h3>A dice roll picks one</h3>
           {step.heat > 0 ? (
             <>
               <p>The chances lie side by side, the likeliest first. The dice landed on {step.roll.toFixed(3)}, and that place belongs to {winner}.</p>
