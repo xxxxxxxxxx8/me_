@@ -1,0 +1,5 @@
+# The service of the challenge "Moar": a manual page over the network. slim images leave manual pages out, so that rule goes first.
+FROM docker.io/library/debian:trixie-slim
+RUN rm -f /etc/dpkg/dpkg.cfg.d/docker && apt-get update -q && apt-get install -y -q --no-install-recommends socat man-db less && rm -rf /var/lib/apt/lists/*
+RUN useradd -m moar
+EXPOSE 1337

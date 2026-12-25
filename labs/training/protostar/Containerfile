@@ -1,0 +1,4 @@
+# A small Debian with a compiler that still builds 32-bit programs.
+FROM docker.io/library/debian:trixie-slim
+RUN apt-get update -q && apt-get install -y -q --no-install-recommends gcc gcc-multilib gdb python3 && rm -rf /var/lib/apt/lists/*
+WORKDIR /lab
