@@ -1,0 +1,49 @@
+{
+ "numbers": 922752,
+ "bytes": 948096,
+ "test loss": 2.4236,
+ "test loss, one byte per number": 2.4237,
+ "test loss, a model that knows only how often each token comes": 6.0938,
+ "test loss, a model that knows which token follows which": 3.6831,
+ "test perplexity": 11.3,
+ "test perplexity, one byte per number": 11.3,
+ "test perplexity, a model that knows only how often each token comes": 443.1,
+ "test perplexity, a model that knows which token follows which": 39.8,
+ "check": {
+  "text": "SQL injection\nA vulnerability in the login form of",
+  "ids": [
+   591,
+   348,
+   1,
+   35,
+   166,
+   110,
+   119,
+   707,
+   99,
+   203,
+   79,
+   153
+  ],
+  "top": [
+   151,
+   178,
+   119,
+   168,
+   235,
+   98,
+   349,
+   200
+  ],
+  "scores": [
+   6.6158,
+   6.436,
+   6.3845,
+   5.4364,
+   5.1507,
+   4.9809,
+   4.8168,
+   4.6461
+  ]
+ }
+}
