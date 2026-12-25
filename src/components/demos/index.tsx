@@ -7,6 +7,7 @@ import './demos.css';
 // Each demo is its own download, fetched only by the page that shows it.
 const DEMOS: Record<DemoName, ComponentType> = {
   'language-model': dynamic(() => import('./language-model').then((m) => m.LanguageModelDemo)),
+  'llm-history': dynamic(() => import('./llm-history').then((m) => m.LlmHistoryDemo)),
 };
 
 export function Demo({ name }: { name: string }) {
