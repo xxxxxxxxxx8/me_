@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { Hero } from '@/components/hero';
 import { PostList } from '@/components/post-row';
+import { SmartLink } from '@/components/smart-link';
 import { ProjectCards } from '@/components/project-cards';
 import { TypeLines } from '@/components/type-lines';
 import { getSettings, listProjects, listPublished } from '@/lib/data';
@@ -23,6 +24,23 @@ export default async function Home() {
       <Hero settings={settings} />
 
       <div className="shelves">
+        {settings.honors.length ? (
+          <section className="shelf" aria-labelledby="honors">
+            <div className="shelf-head">
+              <h2 id="honors">Achievements</h2>
+              <p>Places in CTFs, and the two schools I finished.</p>
+            </div>
+            <ul className="honors">
+              {settings.honors.map((h) => (
+                <li key={`${h.mark} ${h.title}`}>
+                  <b>{h.mark}</b>
+                  <span>{h.url ? <SmartLink href={h.url}>{h.title}</SmartLink> : h.title}</span>
+                  {h.text ? <small>{h.text}</small> : null}
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
         {shelves.map(({ repo, posts: shelf }) => (
           <section key={repo} className="shelf" aria-labelledby={`shelf-${repo}`}>
             <div className="shelf-head">

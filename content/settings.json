@@ -2,7 +2,7 @@
   "handle": "0xC1ph3rX",
   "lead": "Bug bounty hunter. I look for the request your app should have refused.",
   "sub": "Access control, business logic and broken trust between systems. Every write-up here has a lab, a proof and a control.",
-  "about": "I hunt bugs in web applications, play CTFs with [M4SEC](/ctf), and write programs to see how things work underneath: a shell, a chat server, [a web server in assembly](/projects).\n\nMost of what I look for isn't a clever payload. It's a rule the app believes in and never checks: a coupon that works once more, a login check that can be told it already ran, two parsers that read one file in two ways.\n\nYou will find a handle here and no name. That is on purpose. If you run a program I report to, you get a clear report, a fix that fits, and silence until you say otherwise.",
+  "about": "I hunt bugs in web applications, play CTFs with [M4SEC](/ctf), and write programs to see how things work underneath: a shell, a chat server, [a web server in assembly](/projects). I finished the [42 common core](/projects#42) and the [ALX](/projects#alx) software engineering programme.\n\nMost of what I look for isn't a clever payload. It's a rule the app believes in and never checks: a coupon that works once more, a login check that can be told it already ran, two parsers that read one file in two ways.\n\nYou will find a handle here and no name. That is on purpose. If you run a program I report to, you get a clear report, a fix that fits, and silence until you say otherwise.",
   "method": [
     {
       "title": "Find the rule",
@@ -156,6 +156,44 @@
     {
       "label": "Intigriti",
       "url": "https://app.intigriti.com/profile/0xc1ph3rx"
+    }
+  ],
+  "honors": [
+    {
+      "mark": "1st",
+      "title": "In Morocco on CTFtime, 2025",
+      "text": "With M4SEC, 153rd in the world",
+      "url": "https://ctftime.org/team/368396"
+    },
+    {
+      "mark": "1st",
+      "title": "NullHut CTF 2025",
+      "text": "",
+      "url": ""
+    },
+    {
+      "mark": "4th",
+      "title": "RSTCON 2025",
+      "text": "Of 446 teams, with M4SEC",
+      "url": "/ctf"
+    },
+    {
+      "mark": "6th",
+      "title": "FortID CTF 2025",
+      "text": "Of 553 teams, with M4SEC",
+      "url": "/ctf"
+    },
+    {
+      "mark": "42",
+      "title": "Common core, finished",
+      "text": "All seven circles, from Libft to ft_transcendence",
+      "url": "/projects#42"
+    },
+    {
+      "mark": "ALX",
+      "title": "Software engineering, finished",
+      "text": "C, Python, Linux servers and the web",
+      "url": "/projects#alx"
     }
   ],
   "arsenal": [

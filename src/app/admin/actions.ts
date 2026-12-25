@@ -208,6 +208,10 @@ const SettingsInput = z.object({
     results: z.array(z.object({ event: short('An event').min(1, 'Every result needs an event.'), place: line(10, 'A place').min(1, 'Every result needs a place.'), teams: line(10, 'A number of teams') })).max(60),
   }),
   links: z.array(z.object({ label: short('A link name').min(1, 'Every link needs a name.'), url: link('Every link') })).max(12),
+  honors: z.array(z.object({
+    mark: line(8, 'A place').min(1, 'Every achievement needs a place, like 1st.'), title: short('An achievement').min(1, 'Every achievement needs a title.'),
+    text: short('An achievement line'), url: z.union([z.literal(''), link('An achievement link')]),
+  })).max(12),
   arsenal: z.array(z.object({ group: line(40, 'A group name').min(1, 'Every tool group needs a name.'), items: z.array(line(60, 'A tool name').min(1)).max(60) })).max(20),
   hero: z.union([z.literal(''), z.uuid()]),
 });
@@ -226,6 +230,7 @@ export async function saveSettings(input: SettingsDraft, override = false): Prom
       'What I look for': s.focus.map((f) => `${f.title} ${f.text} ${f.tag}`).join('\n'),
       'CTF team': [`${s.team.name} ${s.team.url}`, s.team.text, ...s.team.results.map((r) => r.event)].join('\n'),
       Links: s.links.map((l) => `${l.label} ${l.url}`).join('\n'),
+      Achievements: s.honors.map((h) => `${h.mark} ${h.title} ${h.text} ${h.url}`).join('\n'),
       Arsenal: s.arsenal.map((a) => `${a.group} ${a.items.join(' ')}`).join('\n'),
     },
     await hiddenWords(),

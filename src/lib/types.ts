@@ -48,6 +48,8 @@ export type Settings = {
   /** The CTF team. Shown on the CTF shelf. */
   team: { name: string; text: string; url: string; results: { event: string; place: string; teams: string }[] };
   links: { label: string; url: string }[];
+  /** What I am proud of, best first. Shown on the front page. */
+  honors: { mark: string; title: string; text: string; url: string }[];
   arsenal: { group: string; items: string[] }[];
   /** Media id of a replacement hero picture, or empty for the built-in artwork. */
   hero: string;
