@@ -1,0 +1,81 @@
+/* ---------- the bug class demo ---------- */
+.bc { max-width: calc(var(--wide) + 2 * var(--gutter)); margin-inline: auto; padding: clamp(28px, 4vw, 56px) var(--gutter); display: grid; gap: 32px; }
+.bc-note { color: var(--ash); font-size: 0.9375rem; }
+.bc-note:empty { display: none; }
+.bc h2 { font-size: clamp(1.25rem, 1rem + 0.9vw, 1.625rem); }
+.bc h3 { color: var(--steel); font-size: 0.9375rem; font-weight: 700; }
+
+/* The examples first, then the text, then the answer. */
+.bc-panel { display: grid; gap: 14px; min-height: 200px; align-content: start; margin-top: -16px; padding: 18px 20px 20px; background: var(--ink); }
+.bc-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 20px; }
+.bc-small { min-height: 36px; padding: 0 12px; border: 1px solid var(--line); background: var(--coat-lift); color: var(--bone); font-size: 0.875rem; font-weight: 700; }
+.bc-small:hover { background: var(--bone); color: var(--ink); }
+.bc-empty { display: grid; gap: 14px; justify-items: start; max-width: 60ch; }
+
+.bc-input textarea {
+  display: block; width: 100%; min-height: 9em; padding: 10px 12px; resize: vertical;
+  background: var(--coat); border: 1px solid var(--line); color: var(--bone); font: 400 0.9375rem/1.6 var(--mono);
+}
+.bc-input textarea:focus-visible { outline-offset: 0; }
+
+.bc-reading { display: grid; gap: 12px; }
+.bc-text { color: var(--ash); font: 400 1rem/1.9 var(--mono); white-space: pre-wrap; }
+
+/* A word the model knows, on the colour of its push: blue against the class, red for it, grey near zero. */
+.bc-w { padding: 1px 2px; color: var(--bone); box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.bc-w.is-zero { color: var(--ash); }
+.bc-w.is-up1 { background: color-mix(in srgb, var(--flood) 45%, var(--coat-lift)); }
+.bc-w.is-up2 { background: var(--flood); }
+.bc-w.is-up3 { background: var(--rim); color: var(--ink); }
+.bc-w.is-down1 { background: color-mix(in srgb, var(--steel) 22%, var(--coat-lift)); }
+.bc-w.is-down2 { background: color-mix(in srgb, var(--steel) 42%, var(--coat-lift)); }
+.bc-w.is-down3 { background: var(--steel); color: var(--ink); }
+
+.bc-key { display: grid; gap: 6px; }
+.bc-scale { display: flex; flex-wrap: wrap; align-items: center; gap: 2px; font: 400 0.8125rem/1.6 var(--mono); }
+.bc-scale .bc-w { display: inline-block; min-width: 1.8em; min-height: 1.6em; }
+.bc-scale .is-zero { padding-inline: 8px; }
+
+/* The examples. */
+.bc-pick { display: grid; gap: 10px; }
+.bc-label { color: var(--bone); font-size: 0.9375rem; font-weight: 700; }
+.bc-pick ul { display: flex; flex-wrap: wrap; gap: 6px; }
+.bc-example {
+  display: grid; min-width: 13.5em; padding: 6px 12px; border: 0; border-top: 3px solid transparent; background: var(--ink);
+  color: var(--bone); text-align: start; font: 400 0.875rem/1.45 var(--mono);
+}
+.bc-example small { color: var(--ash); font: 400 0.8125rem/1.4 var(--sans); }
+.bc-example:hover { background: var(--coat-lift); }
+.bc-example.is-chosen { border-top-color: var(--rim); background: var(--ink); }
+
+/* The answer: chances on the left, the reasons on the right. */
+.bc-out { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px clamp(24px, 4vw, 56px); align-items: start; }
+.bc-chances, .bc-why { display: grid; gap: 12px; align-content: start; }
+.bc-bars { display: grid; gap: 4px; }
+.bc-bars button {
+  display: grid; grid-template-columns: minmax(9em, 14em) minmax(0, 1fr) 4.5em; align-items: center; gap: 12px; width: 100%;
+  padding: 6px 8px; border: 0; background: none; color: var(--text); text-align: start; font-size: 0.9375rem;
+}
+.bc-bars button:hover { background: var(--coat-lift); }
+.bc-bars button.is-focus { background: var(--coat-lift); color: var(--bone); }
+.bc-bar { height: 14px; background: var(--ink); }
+.bc-bar span { display: block; height: 100%; background: var(--steel); transform-origin: 0 50%; animation: bc-grow 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+.bc-bars li:first-child .bc-bar span { background: var(--rim); }
+.bc-share { text-align: end; color: var(--steel); font: 400 0.875rem/1.4 var(--mono); }
+@keyframes bc-grow { from { transform: scaleX(0); } }
+
+.bc-lists { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 28px; }
+.bc-lists > div { display: grid; gap: 8px; align-content: start; }
+.bc-terms { display: grid; gap: 6px; font: 400 0.875rem/1.5 var(--mono); }
+.bc-terms li { display: flex; justify-content: space-between; gap: 12px; }
+.bc-terms li > :last-child { color: var(--steel); }
+
+@media (max-width: 900px) {
+  .bc-out { grid-template-columns: minmax(0, 1fr); }
+  .bc-pick li { flex: 1 1 10em; }
+  .bc-example { width: 100%; min-width: 0; }
+  .bc-bars button { grid-template-columns: minmax(8em, 1fr) minmax(0, 1fr) 4em; }
+}
+@media (max-width: 520px) {
+  .bc-lists { grid-template-columns: minmax(0, 1fr); }
+}

@@ -24,3 +24,6 @@ next-env.d.ts
 .browser-live/
 .DS_Store
 npm-debug.log*
+
+# Python byte code
+__pycache__/

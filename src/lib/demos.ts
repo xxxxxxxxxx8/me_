@@ -1,5 +1,5 @@
 /** Live parts of the site that a text can place with a ```demo block holding one of these names. */
-export const DEMO_NAMES = ['language-model', 'llm-history', 'rag'] as const satisfies string[];
+export const DEMO_NAMES = ['language-model', 'llm-history', 'rag', 'bug-class'] as const satisfies string[];
 
 export type DemoName = (typeof DEMO_NAMES)[number];
 export const isDemo = (name: string): name is DemoName => (DEMO_NAMES as readonly string[]).includes(name);
