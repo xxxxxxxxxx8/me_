@@ -184,6 +184,50 @@ kbd { padding: 1px 6px; background: var(--ink); color: var(--steel); font-size: 
 .scores span { color: var(--bone); font-weight: 700; font-size: 1.125rem; }
 .scores small { grid-column: 2; color: var(--steel); font: 400 0.875rem/1.5 var(--mono); }
 
+/* What I am proud of: the place first, as big as a scoreboard writes it. */
+.honors { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 30px clamp(24px, 4vw, 64px); padding-inline: 28px; }
+.honors li { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; }
+.honors b { font: 400 clamp(2.25rem, 1.4rem + 2.2vw, 3.5rem)/1.05 var(--display); color: var(--rim); }
+.honors span { margin-top: 8px; color: var(--bone); font-weight: 700; font-size: 1.125rem; line-height: 1.4; }
+.honors a { color: inherit; }
+.honors small { color: var(--steel); font-size: 0.9375rem; line-height: 1.5; }
+
+/* ---------- 42 and ALX ---------- */
+.school { margin-top: 24px; }
+.school h2 { font-size: clamp(2rem, 1.2rem + 2.2vw, 3.125rem); }
+.school p { margin-top: 14px; max-width: 58ch; }
+.school.is-line { margin-top: clamp(36px, 4vw, 56px); padding-top: clamp(28px, 3vw, 40px); border-top: 1px solid var(--line); display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: 0 clamp(28px, 4vw, 72px); align-items: baseline; }
+.school.is-line p { margin-top: 0; }
+.core { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 72px); align-items: center; }
+.core-map svg { display: block; width: 100%; height: auto; overflow: visible; }
+.core .is-1 { --n: 1; } .core .is-2 { --n: 2; } .core .is-3 { --n: 3; } .core .is-4 { --n: 4; } .core .is-5 { --n: 5; } .core .is-6 { --n: 6; }
+.core-ring { fill: none; stroke: var(--flood); stroke-width: 1.5; }
+.core-ring:is(.is-1, .is-3, .is-6) { stroke-width: 3; }
+.core-part :is(circle, rect) { fill: var(--flood); transition: fill 0.12s; }
+.core-part.is-exam rect { fill: var(--flood-deep); }
+.core-part text { font: 500 13.5px/1 var(--mono); fill: var(--text); paint-order: stroke; stroke: #000; stroke-width: 6px; stroke-linejoin: round; }
+.core-part.is-0 text { fill: var(--bone); stroke: none; font-weight: 700; }
+.core-part.is-on :is(circle, rect) { fill: var(--eye); }
+.core-part.is-on text { fill: var(--eye); }
+.core-part.is-0.is-on text { fill: #000; }
+.core-say { min-height: 3.4em; font-size: 0.9375rem; color: var(--ash); }
+.core-say b { color: var(--bone); }
+.core-list { list-style: none; margin-top: 26px; padding: 0; }
+.core-list li { display: grid; grid-template-columns: 2.9rem minmax(0, 1fr); align-items: baseline; padding: 9px 0; border-top: 1px solid var(--line); }
+.core-items { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 20px; }
+.core-list b { font: 400 1.25rem/1.4 var(--display); color: var(--rim); }
+.core-item { color: var(--text); }
+.core-item a { display: inline-block; padding: 2px 0; color: var(--bone); }
+.core-item.is-exam { color: var(--ash); }
+.core-item.is-on, .core-item.is-on a { color: var(--eye); }
+/* The circles draw themselves from the middle outwards, the way they were done. */
+@media (prefers-reduced-motion: no-preference) {
+  .core-ring { stroke-dasharray: 1; animation: core-ring 0.9s cubic-bezier(0.3, 0.7, 0.2, 1) calc(var(--n, 0) * 0.17s) backwards; }
+  .core-part { transform-box: fill-box; transform-origin: center; animation: core-part 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2) calc(var(--n, 0) * 0.17s + 0.3s) backwards; }
+}
+@keyframes core-ring { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes core-part { from { opacity: 0; transform: scale(0.3); } to { opacity: 1; transform: none; } }
+
 /* ---------- how I find a bug ---------- */
 .method { background: var(--bone); color: #1b1a1c; padding: clamp(56px, 7vw, 104px) var(--gutter); }
 .method h2, .method h3 { color: #000; }
@@ -346,7 +390,10 @@ kbd { padding: 1px 6px; background: var(--ink); color: var(--steel); font-size: 
   .shelf-head { position: static; }
   .shelf-head p, .band-head p { max-width: 56ch; }
   .shelf .pkg:first-child { margin-top: 0; }
-  .scores { padding-inline: 0; }
+  .scores, .honors { padding-inline: 0; }
+  .core, .school.is-line { grid-template-columns: minmax(0, 1fr); }
+  .school.is-line p { margin-top: 14px; }
+  .core-map { max-width: 560px; }
   .scores b { text-align: start; }
   .pkgs, .page > .pkgs, .post-foot .pkgs { margin-inline: calc(-1 * var(--gutter)); }
   .pkg { padding-inline: var(--gutter); }
@@ -362,6 +409,7 @@ kbd { padding: 1px 6px; background: var(--ink); color: var(--steel); font-size: 
   .find { margin-top: 0; }
   .find-line .prompt-ps { display: none; }
 }
+@media (max-width: 620px) { .core-part:not(.is-0) text { display: none; } }
 @media (max-width: 520px) {
   .groups > div, .groups.is-index > div { grid-template-columns: minmax(0, 1fr); }
   .groups.is-index dd { grid-column: 1; }

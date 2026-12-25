@@ -9,6 +9,7 @@ import { getProject, getSettings, listProjects } from '@/lib/data';
 import { leadDemo } from '@/lib/demos';
 import { renderMarkdown } from '@/lib/markdown';
 import { GROUPS } from '@/lib/repos';
+import { madeAt } from '@/lib/school';
 import { safeHref } from '@/lib/urls';
 
 type Props = { params: Promise<{ slug: string }> };
@@ -31,7 +32,7 @@ export default async function ProjectPage({ params }: Props) {
   const { demo, rest } = leadDemo(project.body);
   const [{ content, toc }, all] = await Promise.all([renderMarkdown(rest, project.name), listProjects()]);
   const more = all.filter((p) => p.slug !== project.slug && p.group === project.group).slice(0, 3);
-  const url = safeHref(project.url);
+  const url = safeHref(project.url), school = madeAt(project.slug);
 
   return (
     <article className="post">
@@ -46,6 +47,7 @@ export default async function ProjectPage({ params }: Props) {
           <Facts
             items={[
               { label: 'Topic', value: <Link href={`/projects#${project.group}`}>{GROUPS[project.group]}</Link> },
+              ...(school ? [{ label: 'Made at', value: <Link href={school.href}>{school.name}</Link> }] : []),
               ...(project.stack.length ? [{ label: 'Built with', value: project.stack.join(', ') }] : []),
               ...(url ? [{ label: 'Link', value: <SmartLink href={url}>Open {project.name}</SmartLink> }] : []),
             ]}

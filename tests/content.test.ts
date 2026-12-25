@@ -5,6 +5,7 @@ import sharp from 'sharp';
 import { starterPosts, starterProjects, starterSettings } from '../src/lib/content.ts';
 import { publishBlockers } from '../src/lib/opsec.ts';
 import { GROUP_KEYS } from '../src/lib/repos.ts';
+import { CORE, madeAt } from '../src/lib/school.ts';
 import { slugify } from '../src/lib/site.ts';
 
 const posts = await starterPosts();
@@ -26,6 +27,16 @@ test('drafts carry a note that says what to confirm', () => {
 // LA CTF and ImaginaryCTF publish their own flags after the event. The others below don't want theirs printed.
 test('no flag that is still worth something is ever printed', () => {
   for (const p of posts) assert.doesNotMatch(p.body, /\b(INTIGRITI|THM|HTB|NACTF|FLAG)\{[^}…]{4,}\}/i, p.slug);
+});
+
+test('every 42 project with a page leads to one that exists', () => {
+  const open = new Set(projects.filter((p) => p.status === 'published').map((p) => p.slug));
+  const parts = CORE.flat();
+  for (const p of parts) if (p.slug) assert.ok(open.has(p.slug), p.name);
+  assert.equal(new Set(parts.map((p) => p.name)).size, parts.length);
+  assert.deepEqual([madeAt('c-library'), madeAt('cpp-modules'), madeAt('rag-lab')], [
+    { name: '42, circle 0', href: '/projects#42' }, { name: '42, circle 4 and 5', href: '/projects#42' }, null,
+  ]);
 });
 
 test('addresses are unique and clean', () => {
