@@ -1,0 +1,5 @@
+[profile.default]
+solc = "0.8.39"
+
+[lint]
+lint_on_build = false # the linter has its own command: run.sh lint
