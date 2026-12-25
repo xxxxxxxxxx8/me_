@@ -1,10 +1,12 @@
 import Link from 'next/link';
 import type { Settings } from '@/lib/types';
+import { ProfileLinks } from './profile-links';
 
 export function SiteFooter({ settings, nav }: { settings: Settings; nav: { href: string; label: string }[] }) {
   return (
     <footer className="foot">
       <p className="foot-name">{settings.handle}</p>
+      <ProfileLinks links={settings.links} className="foot-links foot-profiles" />
       <ul className="foot-links">
         {nav.map((n) => <li key={n.href}><Link href={n.href}>{n.label}</Link></li>)}
         <li><a href="/feed.xml">RSS feed</a></li>

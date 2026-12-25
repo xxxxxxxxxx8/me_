@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import type { Settings } from '@/lib/types';
 import { HeroMotion } from './hero-motion';
+import { ProfileLinks } from './profile-links';
 import { Prompt } from './prompt';
 
 /** The character as a hex editor shows it: "C" is 43. */
@@ -76,6 +77,7 @@ export function Hero({ settings }: { settings: Settings }) {
           <Link className="button" href="/writeups">Read the write-ups</Link>
           <Prompt />
         </div>
+        <ProfileLinks links={settings.links} className="hero-profiles" />
       </div>
     </HeroMotion>
   );

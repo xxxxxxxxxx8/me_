@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { SmartLink } from '@/components/smart-link';
+import { ProfileLinks } from '@/components/profile-links';
 import { getSettings } from '@/lib/data';
 import { dbMode } from '@/lib/db';
 import { safeHref } from '@/lib/urls';
@@ -22,7 +22,7 @@ export default async function Contact() {
         {usable.length ? (
           <div className="contact-links">
             <h2>Elsewhere</h2>
-            <ul>{usable.map((l) => <li key={l.url}><SmartLink href={safeHref(l.url)}>{l.label}</SmartLink></li>)}</ul>
+            <ProfileLinks links={usable} />
           </div>
         ) : null}
       </div>
