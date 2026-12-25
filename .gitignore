@@ -29,3 +29,7 @@ npm-debug.log*
 
 # Python byte code
 __pycache__/
+
+# private: notes to myself and texts that are not ready. The site reads them on this computer only.
+content/notes.json
+content/**/*.draft.md

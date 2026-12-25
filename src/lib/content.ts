@@ -52,7 +52,21 @@ async function read<T>(folder: string, parseFile: (file: string) => T): Promise<
   }));
 }
 
-export const starterPosts = () => read('posts', parsePost);
+/** My own notes, by address ("ctf/the-clock"). They and the drafts (*.draft.md) stay on this computer: git ignores both. */
+async function localNotes(): Promise<Record<string, string>> {
+  try {
+    return JSON.parse(await readFile(path.join(ROOT, 'notes.json'), 'utf8'));
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === 'ENOENT') return {};
+    throw error;
+  }
+}
+
+export async function starterPosts(): Promise<StarterPost[]> {
+  const [posts, notes] = await Promise.all([read('posts', parsePost), localNotes()]);
+  return posts.map((p) => ({ ...p, notes: p.notes || notes[`${p.repo}/${p.slug}`] || '' }));
+}
+
 export const starterProjects = async () => (await read('projects', parseProject)).sort((a, b) => a.sort - b.sort || a.name.localeCompare(b.name));
 
 export async function starterSettings(): Promise<Settings> {

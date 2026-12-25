@@ -14,6 +14,7 @@ const mark = (item: unknown) => sha256(JSON.stringify(item)).slice(0, 16);
  * Brings ./content into the database, and does it again whenever those files change:
  * a new file is added, and a changed one replaces its copy. A file that is gone turns its copy into a draft.
  * Whatever you edited in the dashboard (rev above 1) stays yours, and what you deleted there stays deleted.
+ * The files on the server carry no private notes, so a file without one leaves the note in the database alone.
  */
 export async function seed(db: Db) {
   const [posts, projects, site] = await Promise.all([starterPosts(), starterProjects(), starterSettings()]);
@@ -40,7 +41,7 @@ export async function seed(db: Db) {
        select $1::text, $2::text, $3::text, $4::text, $5::text, $6::text[], $7::jsonb, $8::text, $9::text, $10::text, $11::date
        where $12::boolean or exists (select 1 from posts where repo = $1::text and slug = $2::text)
        on conflict (repo, slug) do update set title = excluded.title, summary = excluded.summary, body = excluded.body, tags = excluded.tags,
-         facts = excluded.facts, clearance = excluded.clearance, notes = excluded.notes, status = excluded.status,
+         facts = excluded.facts, clearance = excluded.clearance, notes = coalesce(nullif(excluded.notes, ''), posts.notes), status = excluded.status,
          published_on = excluded.published_on, updated_at = now()
        where posts.rev = 1`,
       [p.repo, p.slug, p.title, p.summary, p.body, p.tags, JSON.stringify(p.facts), p.clearance, p.notes, p.status, p.publishedOn, news === 'new'],

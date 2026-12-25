@@ -61,6 +61,27 @@ test('starter content follows the files, but never touches your own edits', asyn
   assert.equal(await lead(), 'mine');
 });
 
+test('a changed file without a private note keeps the note in the database', async () => {
+  for (const folder of ['posts', 'projects']) rmSync(`content/${folder}`, { recursive: true });
+  for (const folder of ['posts', 'projects']) mkdirSync(`content/${folder}`);
+  post('kept', 'one');
+  post('renewed', 'one');
+  writeFileSync('content/notes.json', JSON.stringify({ 'ctf/kept': 'first', 'ctf/renewed': 'first' }));
+  site('first');
+  const { db, list } = await open();
+  await seed(db);
+  const notes = async () => Object.fromEntries((await db.q<{ slug: string; notes: string }>('select slug, notes from posts')).map((r) => [r.slug, r.notes]));
+  assert.deepEqual(await notes(), { kept: 'first', renewed: 'first' });
+
+  writeFileSync('content/notes.json', JSON.stringify({ 'ctf/renewed': 'second' }));
+  post('kept', 'two');
+  await seed(db);
+  assert.deepEqual([await list('posts'), await notes()], [{ kept: 'published two', renewed: 'published one' }, { kept: 'first', renewed: 'second' }]);
+  rmSync('content/notes.json');
+  await seed(db);
+  assert.deepEqual(await notes(), { kept: 'first', renewed: 'second' });
+});
+
 test('a database from before projects had addresses is brought up to date', async () => {
   for (const folder of ['posts', 'projects']) rmSync(`content/${folder}`, { recursive: true });
   for (const folder of ['posts', 'projects']) mkdirSync(`content/${folder}`);
