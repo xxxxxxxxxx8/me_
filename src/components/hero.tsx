@@ -19,7 +19,7 @@ export function Handle({ handle }: { handle: string }) {
   const longest = Math.min(12, Math.max(...lines.map((l) => [...l].length)));
   let i = 0;
   return (
-    // The name starts as its own bytes, and each one turns into its letter.
+    // The name starts as its own bytes, and each one turns into its letter. The light from the eye shows them again (hero-name.ts).
     <h1 className="handle" data-longest={longest}>
       <span className="sr-only">{handle}</span>
       <span aria-hidden="true">
@@ -29,10 +29,12 @@ export function Handle({ handle }: { handle: string }) {
               <span key={i++} className="glyph">
                 <span className="glyph-real">{char}</span>
                 <span className="glyph-byte" data-byte={hex(char)} />
+                <span className="glyph-code" data-char={char} data-byte={hex(char)} />
               </span>
             ))}
           </span>
         ))}
+        <span className="handle-beam" />
       </span>
     </h1>
   );

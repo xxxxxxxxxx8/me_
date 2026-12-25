@@ -89,6 +89,21 @@ kbd { padding: 1px 6px; background: var(--ink); color: var(--steel); font-size: 
 .glyph-real { animation: print 0.16s calc(var(--t) + var(--late, 0s)) steps(5) backwards; }
 .glyph-byte { position: absolute; inset: 0 -0.2em; height: 0.93em; display: grid; place-items: center; animation: vanish calc(var(--t) + var(--late, 0s)) steps(1) forwards; }
 .glyph-byte::before { content: attr(data-byte); font: 700 0.3em/1 var(--mono); letter-spacing: 0; }
+/* The same letter, written with its own byte. It shows only in the light: a beam from the eye, or the lamp under the mouse (hero-name.ts). */
+.glyph-code {
+  position: absolute; inset: 0 -0.06em -0.36em; padding: 0 0.06em 0.36em; visibility: hidden; pointer-events: none;
+  color: transparent; -webkit-background-clip: text; background-clip: text;
+  --x: calc(var(--beam, -100vw) - var(--from-x, 0px));
+  mask-image:
+    linear-gradient(90deg, #0000 var(--x), #000 var(--x), #000 calc(var(--x) + 0.35em), #0000 calc(var(--x) + 1.5em)),
+    radial-gradient(circle var(--lamp, 0px) at calc(var(--lamp-x, 0px) - var(--from-x, 0px)) calc(var(--lamp-y, 0px) - var(--from-y, 0px)), #000 62%, #0000);
+}
+.glyph-code::before { content: attr(data-char); }
+.handle-beam {
+  position: absolute; top: 0; bottom: -0.22em; left: 0; width: 3px; visibility: hidden; pointer-events: none;
+  background: var(--eye); box-shadow: 0 0 26px 5px #f4ea2a66; transform: translateX(var(--beam, -100vw));
+}
+.handle[data-lit] :is(.glyph-code, .handle-beam) { visibility: visible; }
 .hero[data-seen] :is(.glyph-real, .glyph-byte) { animation-duration: 1ms; animation-delay: 0ms; }
 @keyframes print { from { clip-path: inset(0 -10% 100%); } to { clip-path: inset(0 -10% -30%); } }
 @keyframes vanish { from { visibility: visible; } to { visibility: hidden; } }
@@ -173,6 +188,8 @@ kbd { padding: 1px 6px; background: var(--ink); color: var(--steel); font-size: 
 .shelf { scroll-margin-top: calc(var(--bar) + 24px); display: grid; grid-template-columns: minmax(240px, 1fr) minmax(0, 2.1fr); gap: 24px clamp(24px, 4vw, 64px); align-items: start; }
 .shelf-head { position: sticky; top: calc(var(--bar) + 24px); display: grid; gap: 14px; }
 .shelf-head h2, .band-head h2, .about-h2 { font-size: clamp(2rem, 1.2rem + 2.2vw, 3.125rem); }
+/* Beside the list the column is narrow: the longest word on it has to fit. */
+@media (min-width: 901px) { .shelf-head h2, .band-head h2 { font-size: min(3.3vw, 3.125rem); } }
 .shelf-head p, .band-head p { color: var(--text); max-width: 34ch; }
 .shelf .pkg:first-child { margin-top: -22px; }
 .page > .shelves { padding: 0; gap: clamp(48px, 5vw, 80px); }
@@ -185,7 +202,7 @@ kbd { padding: 1px 6px; background: var(--ink); color: var(--steel); font-size: 
 .scores small { grid-column: 2; color: var(--steel); font: 400 0.875rem/1.5 var(--mono); }
 
 /* What I am proud of: the place first, as big as a scoreboard writes it. */
-.honors { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 30px clamp(24px, 4vw, 64px); padding-inline: 28px; }
+.honors { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px clamp(20px, 4vw, 64px); padding-inline: 28px; }
 .honors li { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; }
 .honors b { font: 400 clamp(2.25rem, 1.4rem + 2.2vw, 3.5rem)/1.05 var(--display); color: var(--rim); }
 .honors span { margin-top: 8px; color: var(--bone); font-weight: 700; font-size: 1.125rem; line-height: 1.4; }
@@ -410,6 +427,7 @@ kbd { padding: 1px 6px; background: var(--ink); color: var(--steel); font-size: 
   .find-line .prompt-ps { display: none; }
 }
 @media (max-width: 620px) { .core-part:not(.is-0) text { display: none; } }
+@media (max-width: 340px) { .honors { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 520px) {
   .groups > div, .groups.is-index > div { grid-template-columns: minmax(0, 1fr); }
   .groups.is-index dd { grid-column: 1; }

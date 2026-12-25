@@ -1,6 +1,7 @@
 'use client';
 import { useLayoutEffect, useRef, type ReactNode } from 'react';
 import { startBytes } from './hero-bytes';
+import { startName } from './hero-name';
 
 /** The opening plays once per visit, not every time somebody comes back to the front page. */
 let played = false;
@@ -12,7 +13,9 @@ export function HeroMotion({ children }: { children: ReactNode }) {
     const hero = ref.current;
     if (!hero || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     if (played) hero.dataset.seen = '';
-    const stop = startBytes(hero, !played, () => { played = true; });
+    const name = startName(hero);
+    const stop = startBytes(hero, !played, () => { played = true; name.begin(); });
+    if (played) name.begin();
 
     const roomy = matchMedia('(min-width: 761px)');
     let frame = 0;
@@ -27,6 +30,7 @@ export function HeroMotion({ children }: { children: ReactNode }) {
     hero.addEventListener('pointermove', move);
     return () => {
       stop();
+      name.stop();
       cancelAnimationFrame(frame);
       hero.removeEventListener('pointermove', move);
     };
