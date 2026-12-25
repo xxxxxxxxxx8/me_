@@ -25,4 +25,8 @@ TCP gives you a stream of bytes, not messages. Bob's command arrived in two halv
 - Channels have operators, topics, invites, keys and a member limit.
 - Join it with irssi, or type the protocol by hand with `nc`.
 
+![One server and two people who chat over it. On the left, mira uses irssi. On the right, tom types every protocol line by hand in nc. One command is misspelled, and only tom gets the answer: Unknown command.](/shots/projects/irc-server.webp#1390x763 "One server, two clients: irssi on the left, nc on the right.")
+
+Both see the same talk. The program on the left hides the protocol, the one on the right shows it as it is.
+
 Made with two other people.
